@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - TokoModern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-blue-600">TokoModern</a>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="products.html" class="text-gray-700 hover:text-blue-600">Products</a>
+                    <a href="cart.html" class="text-gray-700 hover:text-blue-600">Cart</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <a href="cart.html" class="relative">
+                        <svg class="w-6 h-6 text-gray-700 hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span id="cartBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                    
+                    <button class="md:hidden text-gray-700" id="mobile-menu-btn">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-gray-700 hover:bg-gray-100">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-gray-700 hover:bg-gray-100">Products</a>
+                <a href="cart.html" class="block px-3 py-2 text-gray-700 hover:bg-gray-100">Cart</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center space-x-2 text-sm text-gray-600">
+                <a href="index.html" class="hover:text-blue-600">Home</a>
+                <span>/</span>
+                <a href="products.html" class="hover:text-blue-600">Products</a>
+                <span>/</span>
+                <span id="breadcrumbName" class="text-gray-900">Product</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Section -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="productDetail"></div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold text-gray-900 mb-8">Produk Terkait</h2>
+            <div id="relatedProducts" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">TokoModern</h3>
+                    <p class="text-gray-400">Toko online terpercaya dengan produk berkualitas dan harga terjangkau.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Menu</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white">Home</a></li>
+                        <li><a href="products.html" class="hover:text-white">Products</a></li>
+                        <li><a href="cart.html" class="hover:text-white">Cart</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Kategori</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Electronics</a></li>
+                        <li><a href="#" class="hover:text-white">Fashion</a></li>
+                        <li><a href="#" class="hover:text-white">Home & Living</a></li>
+                        <li><a href="#" class="hover:text-white">Accessories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Kontak</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📍 Jakarta, Indonesia</li>
+                        <li>📞 +62 812-3456-7890</li>
+                        <li>✉️ info@tokomodern.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 TokoModern. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { id: 1, name: 'Wireless Headphones', category: 'electronics', price: 1299000, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop', description: 'Premium wireless headphones dengan teknologi noise cancellation terbaru. Dilengkapi dengan driver 40mm yang menghasilkan suara berkualitas tinggi dan bass yang dalam. Battery life hingga 30 jam pemakaian non-stop.', stock: 15, features: ['Active Noise Cancellation (ANC)', 'Bluetooth 5.0 connectivity', '30 jam battery life', 'Comfortable ear cushions', 'Garansi resmi 1 tahun'] },
+            { id: 2, name: 'Smart Watch', category: 'electronics', price: 2499000, image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop', description: 'Smart watch dengan fitur fitness tracking lengkap, monitor detak jantung, dan notifikasi smartphone. Water resistant hingga 50 meter.', stock: 20, features: ['Fitness tracking lengkap', 'Heart rate monitor', 'Water resistant 50m', 'Notifikasi smartphone', '7 hari battery life'] },
+            { id: 3, name: 'Laptop Backpack', category: 'accessories', price: 450000, image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop', description: 'Tas laptop yang kokoh dan luas dengan banyak compartment. Anti air dan nyaman dipakai seharian.', stock: 30, features: ['Bahan anti air', 'Compartment laptop 15 inch', 'USB charging port', 'Ergonomic design', 'Garansi 1 tahun'] },
+            { id: 4, name: 'Running Shoes', category: 'fashion', price: 899000, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop', description: 'Sepatu lari nyaman untuk segala medan dengan teknologi cushioning terbaru. Breathable dan lightweight.', stock: 25, features: ['Cushioning technology', 'Breathable material', 'Lightweight design', 'Non-slip sole', 'Berbagai ukuran'] },
+            { id: 5, name: 'Coffee Maker', category: 'home', price: 1750000, image: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=400&h=400&fit=crop', description: 'Mesin kopi otomatis dengan timer dan berbagai pilihan brewing. Kapasitas 1.5 liter.', stock: 12, features: ['Timer programmable', 'Kapasitas 1.5 liter', 'Berbagai pilihan brewing', 'Auto shut-off', 'Mudah dibersihkan'] },
+            { id: 6, name: 'Desk Lamp', category: 'home', price: 350000, image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&h=400&fit=crop', description: 'Lampu meja LED dengan brightness adjustable dan berbagai mode cahaya. Hemat energi.', stock: 40, features: ['LED hemat energi', 'Brightness adjustable', '3 mode cahaya', 'Flexible arm', 'USB powered'] },
+            { id: 7, name: 'Sunglasses', category: 'fashion', price: 650000, image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop', description: 'Kacamata hitam UV protection polarized dengan desain modern dan elegan.', stock: 35, features: ['UV400 protection', 'Polarized lens', 'Premium frame', 'Scratch resistant', 'Dengan case'] },
+            { id: 8, name: 'Bluetooth Speaker', category: 'electronics', price: 850000, image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop', description: 'Speaker portable waterproof bluetooth dengan suara bass yang powerful. Battery 12 jam.', stock: 18, features: ['Waterproof IPX7', 'Bluetooth 5.0', '12 jam battery', 'Powerful bass', 'Portable design'] },
+            { id: 9, name: 'Yoga Mat', category: 'accessories', price: 280000, image: 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&h=400&fit=crop', description: 'Matras yoga anti-slip eco-friendly dengan ketebalan optimal untuk kenyamanan.', stock: 50, features: ['Anti-slip surface', 'Eco-friendly material', 'Ketebalan 6mm', 'Mudah dibersihkan', 'Dengan carrying strap'] },
+            { id: 10, name: 'Phone Case', category: 'accessories', price: 150000, image: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400&h=400&fit=crop', description: 'Casing HP premium dengan desain elegan dan perlindungan maksimal dari benturan.', stock: 60, features: ['Shock absorption', 'Slim design', 'Raised edges', 'Wireless charging compatible', 'Premium material'] },
+            { id: 11, name: 'Gaming Keyboard', category: 'electronics', price: 1450000, image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=400&fit=crop', description: 'Mechanical keyboard RGB lighting dengan switch cherry mx. Anti-ghosting full keys.', stock: 22, features: ['Cherry MX switches', 'RGB lighting', 'Anti-ghosting', 'Programmable keys', 'Wrist rest included'] },
+            { id: 12, name: 'Leather Wallet', category: 'fashion', price: 380000, image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=400&h=400&fit=crop', description: 'Dompet kulit asli premium quality dengan banyak slot kartu dan desain minimalis.', stock: 45, features: ['Kulit asli 100%', '8 slot kartu', 'RFID protection', 'Slim design', 'Awet dan tahan lama'] }
+        ];
+
+        let currentProduct = null;
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+        }
+
+        function getCategoryColor(category) {
+            const colors = {
+                electronics: 'bg-blue-100 text-blue-600',
+                fashion: 'bg-purple-100 text-purple-600',
+                home: 'bg-orange-100 text-orange-600',
+                accessories: 'bg-green-100 text-green-600'
+            };
+            return colors[category] || 'bg-gray-100 text-gray-600';
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                electronics: 'Electronics',
+                fashion: 'Fashion',
+                home: 'Home & Living',
+                accessories: 'Accessories'
+            };
+            return names[category] || category;
+        }
+
+        function viewDetail(productId) {
+            localStorage.setItem('selectedProduct', productId);
+            window.location.href = 'detail.html';
+        }
+
+        function displayProduct() {
+            const productId = parseInt(localStorage.getItem('selectedProduct'));
+            currentProduct = products.find(p => p.id === productId);
+            
+            if (!currentProduct) {
+                window.location.href = 'products.html';
+                return;
+            }
+
+            document.getElementById('breadcrumbName').textContent = currentProduct.name;
+            document.title = `${currentProduct.name} - TokoModern`;
+
+            const discount = Math.floor(currentProduct.price * 0.28);
+            const originalPrice = currentProduct.price + discount;
+
+            document.getElementById('productDetail').innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden mb-4">
+                            <img id="mainImage" src="${currentProduct.image}" alt="${currentProduct.name}" class="w-full h-96 object-cover">
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="inline-block ${getCategoryColor(currentProduct.category)} px-3 py-1 rounded-full text-sm font-semibold mb-4">${getCategoryName(currentProduct.category)}</span>
+                        <h1 class="text-3xl font-bold text-gray-900 mb-4">${currentProduct.name}</h1>
+                        
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                ${'<svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/></svg>'.repeat(5)}
+                            </div>
+                            <span class="ml-2 text-gray-600">(128 reviews)</span>
+                        </div>
+
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold text-blue-600">Rp ${currentProduct.price.toLocaleString('id-ID')}</span>
+                            <span class="text-gray-500 line-through ml-3">Rp ${originalPrice.toLocaleString('id-ID')}</span>
+                            <span class="ml-3 bg-red-500 text-white px-2 py-1 rounded text-sm">-28%</span>
+                        </div>
+
+                        <div class="border-t border-b py-6 mb-6">
+                            <h3 class="font-semibold text-lg mb-3">Deskripsi Produk:</h3>
+                            <p class="text-gray-700 leading-relaxed mb-4">${currentProduct.description}</p>
+                            <ul class="space-y-2 text-gray-700">
+                                ${currentProduct.features.map(feature => `
+                                    <li class="flex items-start">
+                                        <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                        ${feature}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="mb-6">
+                            <p class="text-gray-700 mb-2">
+                                <span class="font-semibold">Stok:</span> 
+                                <span class="text-green-600">Tersedia (${currentProduct.stock} unit)</span>
+                            </p>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-semibold mb-2">Jumlah:</label>
+                            <div class="flex items-center space-x-4">
+                                <button onclick="decreaseQty()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded">-</button>
+                                <input type="number" id="quantity" value="1" min="1" max="${currentProduct.stock}" class="w-20 text-center border border-gray-300 rounded py-2">
+                                <button onclick="increaseQty()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded">+</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="addToCart()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition">
+                                <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                                Tambah ke Keranjang
+                            </button>
+                            <button onclick="buyNow()" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition">
+                                Beli Sekarang
+                            </button>
+                        </div>
+
+                        <div class="mt-8 grid grid-cols-3 gap-4 text-center">
+                            <div class="border rounded-lg p-4">
+                                <svg class="w-8 h-8 mx-auto mb-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                                </svg>
+                                <p class="text-sm text-gray-700 font-semibold">Gratis Ongkir</p>
+                            </div>
+                            <div class="border rounded-lg p-4">
+                                <svg class="w-8 h-8 mx-auto mb-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                                <p class="text-sm text-gray-700 font-semibold">Garansi Resmi</p>
+                            </div>
+                            <div class="border rounded-lg p-4">
+                                <svg class="w-8 h-8 mx-auto mb-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <p class="text-sm text-gray-700 font-semibold">Harga Terbaik</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            displayRelatedProducts();
+        }
+
+        function displayRelatedProducts() {
+            const related = products.filter(p => p.category === currentProduct.category && p.id !== currentProduct.id).slice(0, 4);
+            document.getElementById('relatedProducts').innerHTML = related.map(product => `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${product.description.substring(0, 50)}...</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-600 font-bold text-xl">Rp ${product.price.toLocaleString('id-ID')}</span>
+                            <button onclick="viewDetail(${product.id})" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm">Detail</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function increaseQty() {
+            const qtyInput = document.getElementById('quantity');
+            const currentQty = parseInt(qtyInput.value);
+            const maxQty = parseInt(qtyInput.max);
+            if (currentQty < maxQty) {
+                qtyInput.value = currentQty + 1;
+            }
+        }
+
+        function decreaseQty() {
+            const qtyInput = document.getElementById('quantity');
+            const currentQty = parseInt(qtyInput.value);
+            if (currentQty > 1) {
+                qtyInput.value = currentQty - 1;
+            }
+        }
+
+        function addToCart() {
+            const qty = parseInt(document.getElementById('quantity').value);
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            const existingItem = cart.find(item => item.id === currentProduct.id);
+            if (existingItem) {
+                existingItem.quantity += qty;
+            } else {
+                cart.push({
+                    id: currentProduct.id,
+                    name: currentProduct.name,
+                    price: currentProduct.price,
+                    image: currentProduct.image,
+                    quantity: qty,
+                    category: currentProduct.category
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            alert(`Berhasil menambahkan ${qty} ${currentProduct.name} ke keranjang!`);
+        }
+
+        function buyNow() {
+            addToCart();
+            window.location.href = 'cart.html';
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        updateCartBadge();
+        displayProduct();
+    </script>
+</body>
+</html>

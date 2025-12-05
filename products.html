@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk - TokoModern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-blue-600">TokoModern</a>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="products.html" class="text-gray-900 font-semibold hover:text-blue-600">Products</a>
+                    <a href="cart.html" class="text-gray-700 hover:text-blue-600">Cart</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <a href="cart.html" class="relative">
+                        <svg class="w-6 h-6 text-gray-700 hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span id="cartBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                    
+                    <button class="md:hidden text-gray-700" id="mobile-menu-btn">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-gray-700 hover:bg-gray-100">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-gray-900 font-semibold">Products</a>
+                <a href="cart.html" class="block px-3 py-2 text-gray-700 hover:bg-gray-100">Cart</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-blue-600 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl font-bold">Semua Produk</h1>
+            <p class="mt-2">Temukan produk yang Anda cari</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar Filter -->
+                <aside class="lg:w-64">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <!-- Search Bar -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Cari Produk</label>
+                            <div class="relative">
+                                <input type="text" id="searchInput" placeholder="Cari produk..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <svg class="absolute right-3 top-2.5 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Category Filter -->
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-700 mb-3">Kategori</h3>
+                            <div class="space-y-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="category" value="all" checked class="w-4 h-4 text-blue-600">
+                                    <span class="ml-2 text-gray-700">Semua Produk</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="category" value="electronics" class="w-4 h-4 text-blue-600">
+                                    <span class="ml-2 text-gray-700">Electronics</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="category" value="fashion" class="w-4 h-4 text-blue-600">
+                                    <span class="ml-2 text-gray-700">Fashion</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="category" value="home" class="w-4 h-4 text-blue-600">
+                                    <span class="ml-2 text-gray-700">Home & Living</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="category" value="accessories" class="w-4 h-4 text-blue-600">
+                                    <span class="ml-2 text-gray-700">Accessories</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Products Grid -->
+                <div class="flex-1">
+                    <div class="mb-4 text-gray-600">
+                        <span id="productCount">Menampilkan 12 produk</span>
+                    </div>
+
+                    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">TokoModern</h3>
+                    <p class="text-gray-400">Toko online terpercaya dengan produk berkualitas dan harga terjangkau.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Menu</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white">Home</a></li>
+                        <li><a href="products.html" class="hover:text-white">Products</a></li>
+                        <li><a href="cart.html" class="hover:text-white">Cart</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Kategori</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Electronics</a></li>
+                        <li><a href="#" class="hover:text-white">Fashion</a></li>
+                        <li><a href="#" class="hover:text-white">Home & Living</a></li>
+                        <li><a href="#" class="hover:text-white">Accessories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Kontak</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📍 Jakarta, Indonesia</li>
+                        <li>📞 +62 812-3456-7890</li>
+                        <li>✉️ info@tokomodern.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 TokoModern. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Products Data
+        const products = [
+            { id: 1, name: 'Wireless Headphones', category: 'electronics', price: 1299000, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop', description: 'Premium wireless headphones dengan teknologi noise cancellation terbaru.', stock: 15 },
+            { id: 2, name: 'Smart Watch', category: 'electronics', price: 2499000, image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop', description: 'Smart watch dengan fitur fitness tracking lengkap.', stock: 20 },
+            { id: 3, name: 'Laptop Backpack', category: 'accessories', price: 450000, image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=400&fit=crop', description: 'Tas laptop yang kokoh dan luas.', stock: 30 },
+            { id: 4, name: 'Running Shoes', category: 'fashion', price: 899000, image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop', description: 'Sepatu lari nyaman untuk segala medan.', stock: 25 },
+            { id: 5, name: 'Coffee Maker', category: 'home', price: 1750000, image: 'https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=400&h=400&fit=crop', description: 'Mesin kopi otomatis dengan timer.', stock: 12 },
+            { id: 6, name: 'Desk Lamp', category: 'home', price: 350000, image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&h=400&fit=crop', description: 'Lampu meja LED dengan brightness adjustable.', stock: 40 },
+            { id: 7, name: 'Sunglasses', category: 'fashion', price: 650000, image: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop', description: 'Kacamata hitam UV protection polarized.', stock: 35 },
+            { id: 8, name: 'Bluetooth Speaker', category: 'electronics', price: 850000, image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop', description: 'Speaker portable waterproof bluetooth.', stock: 18 },
+            { id: 9, name: 'Yoga Mat', category: 'accessories', price: 280000, image: 'https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&h=400&fit=crop', description: 'Matras yoga anti-slip eco-friendly.', stock: 50 },
+            { id: 10, name: 'Phone Case', category: 'accessories', price: 150000, image: 'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400&h=400&fit=crop', description: 'Casing HP premium dengan desain elegan.', stock: 60 },
+            { id: 11, name: 'Gaming Keyboard', category: 'electronics', price: 1450000, image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=400&fit=crop', description: 'Mechanical keyboard RGB lighting.', stock: 22 },
+            { id: 12, name: 'Leather Wallet', category: 'fashion', price: 380000, image: 'https://images.unsplash.com/photo-1627123424574-724758594e93?w=400&h=400&fit=crop', description: 'Dompet kulit asli premium quality.', stock: 45 }
+        ];
+
+        const getCategoryColor = (category) => {
+            const colors = {
+                electronics: 'bg-blue-100 text-blue-600',
+                fashion: 'bg-purple-100 text-purple-600',
+                home: 'bg-orange-100 text-orange-600',
+                accessories: 'bg-green-100 text-green-600'
+            };
+            return colors[category] || 'bg-gray-100 text-gray-600';
+        };
+
+        const getCategoryName = (category) => {
+            const names = {
+                electronics: 'Electronics',
+                fashion: 'Fashion',
+                home: 'Home & Living',
+                accessories: 'Accessories'
+            };
+            return names[category] || category;
+        };
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+        }
+
+        function viewDetail(productId) {
+            localStorage.setItem('selectedProduct', productId);
+            window.location.href = 'detail.html';
+        }
+
+        function displayProducts(filteredProducts) {
+            const container = document.getElementById('productsGrid');
+            const productCount = document.getElementById('productCount');
+            
+            productCount.textContent = `Menampilkan ${filteredProducts.length} produk`;
+            
+            container.innerHTML = filteredProducts.map(product => `
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <span class="text-xs ${getCategoryColor(product.category)} px-2 py-1 rounded">${getCategoryName(product.category)}</span>
+                        <h3 class="font-semibold text-lg mt-2 mb-2">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${product.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-blue-600 font-bold text-xl">Rp ${product.price.toLocaleString('id-ID')}</span>
+                            <button onclick="viewDetail(${product.id})" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm">Detail</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const selectedCategory = document.querySelector('input[name="category"]:checked').value;
+            
+            let filtered = products;
+            
+            if (selectedCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === selectedCategory);
+            }
+            
+            if (searchTerm) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(searchTerm) ||
+                    p.description.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            displayProducts(filtered);
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        document.getElementById('searchInput').addEventListener('input', filterProducts);
+        document.querySelectorAll('input[name="category"]').forEach(input => {
+            input.addEventListener('change', filterProducts);
+        });
+
+        updateCartBadge();
+        displayProducts(products);
+    </script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TokoModern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-blue-600">TokoModern</a>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="products.html" class="text-gray-700 hover:text-blue-600">Products</a>
+                    <a href="cart.html" class="text-gray-700 hover:text-blue-600">Cart</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <a href="cart.html" class="relative">
+                        <svg class="w-6 h-6 text-gray-700 hover:text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                        <span id="cartBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </a>
+                    
+                    <button class="md:hidden text-gray-700" id="mobile-menu-btn" aria-label="Buka menu mobile">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-gray-700 hover:bg-gray-100">Home</a>
+                <a href="products.html" class="block px-3 py-2 text-gray-700 hover:bg-gray-100">Products</a>
+                <a href="cart.html" class="block px-3 py-2 text-gray-700 hover:bg-gray-100">Cart</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-blue-600 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl font-bold">Checkout</h1>
+            <p class="mt-2">Lengkapi data Anda untuk menyelesaikan pesanan</p>
+        </div>
+    </section>
+
+    <!-- Progress Steps -->
+    <section class="bg-white shadow-sm py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-center space-x-4">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <span class="ml-2 text-sm font-semibold text-gray-700">Keranjang</span>
+                </div>
+                <div class="w-16 h-1 bg-green-500"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                    <span class="ml-2 text-sm font-semibold text-blue-600">Checkout</span>
+                </div>
+                <div class="w-16 h-1 bg-gray-300"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-gray-300 text-gray-600 rounded-full flex items-center justify-center font-bold">3</div>
+                    <span class="ml-2 text-sm font-semibold text-gray-400">Selesai</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Content -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Checkout Form -->
+                <div class="lg:col-span-2">
+                    <form id="checkoutForm" onsubmit="handleCheckout(event)">
+                        <!-- Personal Information -->
+                        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                            <h2 class="text-xl font-bold mb-4 flex items-center">
+                                <svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                </svg>
+                                Data Pembeli
+                            </h2>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Lengkap *</label>
+                                    <input type="text" name="fullname" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="John Doe">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Email *</label>
+                                    <input type="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="john@example.com">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">No. Telepon *</label>
+                                    <input type="tel" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="08123456789">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Kota *</label>
+                                    <input type="text" name="city" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Jakarta">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shipping Address -->
+                        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                            <h2 class="text-xl font-bold mb-4 flex items-center">
+                                <svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                                Alamat Pengiriman
+                            </h2>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Alamat Lengkap *</label>
+                                    <textarea name="address" required rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Jl. Sudirman No. 123"></textarea>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Provinsi *</label>
+                                        <select name="province" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                            <option value="">Pilih Provinsi</option>
+                                            <option value="dki">DKI Jakarta</option>
+                                            <option value="jabar">Jawa Barat</option>
+                                            <option value="jateng">Jawa Tengah</option>
+                                            <option value="jatim">Jawa Timur</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Kecamatan *</label>
+                                        <input type="text" name="district" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Menteng">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold text-gray-700 mb-2">Kode Pos *</label>
+                                        <input type="text" name="postal" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="12345">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-gray-700 mb-2">Catatan (Opsional)</label>
+                                    <textarea name="notes" rows="2" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Catatan untuk kurir..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shipping Method -->
+                        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                            <h2 class="text-xl font-bold mb-4 flex items-center">
+                                <svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+                                </svg>
+                                Metode Pengiriman
+                            </h2>
+                            
+                            <div class="space-y-3">
+                                <label class="flex items-center justify-between p-4 border-2 border-blue-600 rounded-lg cursor-pointer bg-blue-50">
+                                    <div class="flex items-center">
+                                        <input type="radio" name="shipping" value="regular" checked class="w-4 h-4 text-blue-600">
+                                        <div class="ml-3">
+                                            <p class="font-semibold">Regular (3-5 hari)</p>
+                                            <p class="text-sm text-gray-600">Estimasi tiba 12-16 Des 2025</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold text-green-600">GRATIS</span>
+                                </label>
+                                
+                                <label class="flex items-center justify-between p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-600 hover:bg-blue-50">
+                                    <div class="flex items-center">
+                                        <input type="radio" name="shipping" value="express" class="w-4 h-4 text-blue-600">
+                                        <div class="ml-3">
+                                            <p class="font-semibold">Express (1-2 hari)</p>
+                                            <p class="text-sm text-gray-600">Estimasi tiba 07-08 Des 2025</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold text-blue-600">Rp 50.000</span>
+                                </label>
+                                
+                                <label class="flex items-center justify-between p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-600 hover:bg-blue-50">
+                                    <div class="flex items-center">
+                                        <input type="radio" name="shipping" value="instant" class="w-4 h-4 text-blue-600">
+                                        <div class="ml-3">
+                                            <p class="font-semibold">Instant (Same Day)</p>
+                                            <p class="text-sm text-gray-600">Estimasi tiba hari ini</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold text-blue-600">Rp 100.000</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                            <h2 class="text-xl font-bold mb-4 flex items-center">
+                                <svg class="w-6 h-6 mr-2 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                </svg>
+                                Metode Pembayaran
+                            </h2>
+                            
+                            <div class="space-y-3">
+                                <label class="flex items-center p-4 border-2 border-blue-600 rounded-lg cursor-pointer bg-blue-50">
+                                    <input type="radio" name="payment" value="transfer" checked class="w-4 h-4 text-blue-600">
+                                    <div class="ml-3 flex-1">
+                                        <p class="font-semibold">Transfer Bank</p>
+                                        <p class="text-sm text-gray-600">BCA, Mandiri, BNI</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-600 hover:bg-blue-50">
+                                    <input type="radio" name="payment" value="card" class="w-4 h-4 text-blue-600">
+                                    <div class="ml-3 flex-1">
+                                        <p class="font-semibold">Kartu Kredit/Debit</p>
+                                        <p class="text-sm text-gray-600">Visa, Mastercard</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-600 hover:bg-blue-50">
+                                    <input type="radio" name="payment" value="ewallet" class="w-4 h-4 text-blue-600">
+                                    <div class="ml-3 flex-1">
+                                        <p class="font-semibold">E-Wallet</p>
+                                        <p class="text-sm text-gray-600">GoPay, OVO, DANA</p>
+                                    </div>
+                                </label>
+                                
+                                <label class="flex items-center p-4 border-2 border-gray-300 rounded-lg cursor-pointer hover:border-blue-600 hover:bg-blue-50">
+                                    <input type="radio" name="payment" value="cod" class="w-4 h-4 text-blue-600">
+                                    <div class="ml-3 flex-1">
+                                        <p class="font-semibold">COD (Cash on Delivery)</p>
+                                        <p class="text-sm text-gray-600">Bayar saat barang diterima</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+                        <h2 class="text-xl font-bold mb-4">Ringkasan Pesanan</h2>
+                        
+                        <!-- Products List -->
+                        <div id="orderProducts" class="space-y-4 mb-4 pb-4 border-b"></div>
+
+                        <!-- Price Breakdown -->
+                        <div class="space-y-3 mb-4 pb-4 border-b">
+                            <div class="flex justify-between text-gray-700">
+                                <span>Subtotal (<span id="itemCount">0</span> produk)</span>
+                                <span id="subtotal">Rp 0</span>
+                            </div>
+                            <div class="flex justify-between text-gray-700">
+                                <span>Ongkos Kirim</span>
+                                <span id="shippingCost" class="text-green-600 font-semibold">GRATIS</span>
+                            </div>
+                            <div class="flex justify-between text-gray-700">
+                                <span>Diskon</span>
+                                <span class="text-red-600">-Rp 100.000</span>
+                            </div>
+                        </div>
+
+                        <!-- Total -->
+                        <div class="mb-6">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xl font-bold">Total Pembayaran</span>
+                                <span id="totalAmount" class="text-2xl font-bold text-blue-600">Rp 0</span>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" form="checkoutForm" class="w-full bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition">
+                            Bayar Sekarang
+                        </button>
+
+                        <!-- Security Info -->
+                        <div class="mt-4 p-4 bg-gray-50 rounded-lg">
+                            <div class="flex items-start">
+                                <svg class="w-5 h-5 text-green-600 mr-2 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                                </svg>
+                                <div>
+                                    <p class="text-sm font-semibold text-gray-700">Transaksi Aman</p>
+                                    <p class="text-xs text-gray-600">Data Anda dilindungi dengan enkripsi SSL</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">TokoModern</h3>
+                    <p class="text-gray-400">Toko online terpercaya dengan produk berkualitas dan harga terjangkau.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Menu</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white">Home</a></li>
+                        <li><a href="products.html" class="hover:text-white">Products</a></li>
+                        <li><a href="cart.html" class="hover:text-white">Cart</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Kategori</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Electronics</a></li>
+                        <li><a href="#" class="hover:text-white">Fashion</a></li>
+                        <li><a href="#" class="hover:text-white">Home & Living</a></li>
+                        <li><a href="#" class="hover:text-white">Accessories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Kontak</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📍 Jakarta, Indonesia</li>
+                        <li>📞 +62 812-3456-7890</li>
+                        <li>✉️ info@tokomodern.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 TokoModern. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Helper mappings
+        const paymentNames = {
+            transfer: 'Transfer Bank',
+            card: 'Kartu Kredit/Debit',
+            ewallet: 'E-Wallet',
+            cod: 'Cash on Delivery'
+        };
+
+        const shippingNames = {
+            regular: 'Regular (3-5 hari)',
+            express: 'Express (1-2 hari)',
+            instant: 'Instant (Same Day)'
+        };
+
+        function getShippingCost(method) {
+            if (method === 'express') return 50000;
+            if (method === 'instant') return 100000;
+            return 0;
+        }
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+            const badge = document.getElementById('cartBadge');
+            if (badge) badge.textContent = totalItems;
+        }
+
+        function displayOrderSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            if (cart.length === 0) {
+                alert('Keranjang Anda kosong!');
+                window.location.href = 'products.html';
+                return;
+            }
+
+            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+            const itemCountEl = document.getElementById('itemCount');
+            if (itemCountEl) itemCountEl.textContent = totalItems;
+
+            const productsHTML = cart.map(item => `
+                <div class="flex items-center space-x-3">
+                    <img src="${item.image || 'https://via.placeholder.com/64'}" alt="${item.name}" class="w-16 h-16 rounded object-cover">
+                    <div class="flex-1">
+                        <p class="font-semibold text-sm">${item.name}</p>
+                        <p class="text-sm text-gray-600">${item.quantity}x Rp ${Number(item.price).toLocaleString('id-ID')}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            const orderProducts = document.getElementById('orderProducts');
+            if (orderProducts) orderProducts.innerHTML = productsHTML;
+
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                subtotal += Number(item.price) * Number(item.quantity || 0);
+            });
+
+            const discount = 100000;
+            const baseTotal = subtotal - discount;
+
+            const subtotalEl = document.getElementById('subtotal');
+            if (subtotalEl) subtotalEl.textContent = 'Rp ' + subtotal.toLocaleString('id-ID');
+
+            updateTotal(baseTotal);
+        }
+
+        function updateTotal(baseTotal) {
+            const shippingInput = document.querySelector('input[name="shipping"]:checked');
+            const selectedShipping = shippingInput ? shippingInput.value : 'regular';
+            const shippingCostElement = document.getElementById('shippingCost');
+            const totalElement = document.getElementById('totalAmount');
+
+            const shippingCost = getShippingCost(selectedShipping);
+            const shippingText = shippingCost === 0 ? 'GRATIS' : 'Rp ' + shippingCost.toLocaleString('id-ID');
+            const finalTotal = baseTotal + shippingCost;
+
+            if (shippingCostElement) {
+                if (shippingCost === 0) {
+                    shippingCostElement.innerHTML = '<span class="text-green-600 font-semibold">GRATIS</span>';
+                } else {
+                    shippingCostElement.textContent = shippingText;
+                    shippingCostElement.classList.remove('text-green-600');
+                }
+            }
+
+            if (totalElement) {
+                totalElement.textContent = 'Rp ' + (finalTotal > 0 ? finalTotal : 0).toLocaleString('id-ID');
+            }
+        }
+
+        function bindShippingListeners() {
+            const shippingRadios = document.querySelectorAll('input[name="shipping"]');
+            shippingRadios.forEach(radio => {
+                radio.addEventListener('change', () => {
+                    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                    let subtotal = 0;
+                    cart.forEach(item => subtotal += Number(item.price) * Number(item.quantity || 0));
+                    const baseTotal = subtotal - 100000;
+                    updateTotal(baseTotal);
+                });
+            });
+        }
+
+        function handleCheckout(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const formData = new FormData(form);
+
+            if (!form.checkValidity()) {
+                alert('Mohon lengkapi semua data yang diperlukan!');
+                return;
+            }
+
+            const paymentMethod = formData.get('payment') || 'transfer';
+            const shippingMethod = formData.get('shipping') || 'regular';
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            if (cart.length === 0) {
+                alert('Keranjang Anda kosong!');
+                window.location.href = 'products.html';
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity || 0), 0);
+            const discount = 100000;
+            const shippingCost = getShippingCost(shippingMethod);
+            const total = subtotal - discount + shippingCost;
+
+            const buyer = {
+                fullname: formData.get('fullname'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                city: formData.get('city'),
+                address: formData.get('address'),
+                province: formData.get('province'),
+                district: formData.get('district'),
+                postal: formData.get('postal'),
+                notes: formData.get('notes')
+            };
+
+            const order = {
+                id: 'ORD' + Date.now(),
+                buyer,
+                items: cart,
+                subtotal,
+                discount,
+                shipping: {
+                    method: shippingMethod,
+                    name: shippingNames[shippingMethod] || shippingMethod,
+                    cost: shippingCost
+                },
+                payment: {
+                    method: paymentMethod,
+                    name: paymentNames[paymentMethod] || paymentMethod
+                },
+                total,
+                createdAt: new Date().toISOString()
+            };
+
+            // Simpan order sederhana ke localStorage
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+
+            // Bersihkan keranjang
+            localStorage.removeItem('cart');
+            updateCartBadge();
+
+            // Tampilkan konfirmasi singkat lalu redirect ke halaman selesai atau index
+            alert('Pesanan berhasil dibuat! ID Pesanan: ' + order.id);
+            window.location.href = 'index.html';
+        }
+
+        // Mobile menu toggle
+        function initMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            if (!btn || !menu) return;
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        }
+
+        // Init on DOM ready
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartBadge();
+            displayOrderSummary();
+            bindShippingListeners();
+            initMobileMenu();
+
+            // Ensure form submission handled (in case onsubmit missing)
+            const form = document.getElementById('checkoutForm');
+            if (form) form.addEventListener('submit', handleCheckout);
+        });
+    </script>
+</body>
+</html>
